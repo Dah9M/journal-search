@@ -1,0 +1,32 @@
+[ssh]
+known_hosts = "~/.ssh/known_hosts"
+connect_timeout = 10
+read_timeout = 30
+# Укажите путь к ключу здесь для всех узлов или отдельно в [[hosts]].
+# identity_file = "~/.ssh/journal_lab"
+
+[[hosts]]
+id = "linux-01"
+platform = "linux"
+address = "192.0.2.11"
+port = 22
+user = "journal-reader"
+
+[[hosts]]
+id = "win-01"
+platform = "windows"
+address = "192.0.2.12"
+port = 22
+user = "journal-reader"
+channels = ["System", "Application"]
+
+[[hosts]]
+id = "sw-01"
+platform = "cisco"
+address = "192.0.2.13"
+port = 22
+user = "journal-reader"
+# Указывайте year только если все метки без года относятся к этому году.
+# year = 2026
+# Указывайте timezone только если известна фиксированная зона меток.
+# timezone = "+05:00"
